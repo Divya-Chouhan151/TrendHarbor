@@ -1,0 +1,1 @@
+Raw source payloads are intentionally not included here. Public source metadata is in source-snapshot.json. Commercial raw data must only be stored if the applicable license permits it; do not commit licensed datasets to Git by default.

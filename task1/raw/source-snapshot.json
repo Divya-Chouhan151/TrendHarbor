@@ -1,0 +1,239 @@
+{
+  "task": "Task 1 - National startup data source registry",
+  "country_focus": "India",
+  "generated_at": "2026-08-17",
+  "sources": [
+    {
+      "id": "dpiit_startup_registry",
+      "country": "IN",
+      "name": "DPIIT / Startup India",
+      "url": "https://www.startupindia.gov.in/",
+      "access_method": "official portal + data.gov.in API/CSV; do not scrape UI unless permitted",
+      "refresh_cadence": "variable; OGD dataset is periodic/annual",
+      "reliability_tier": "T1",
+      "license_tos": "Government Open Data License-India for applicable OGD datasets; attribution/source metadata required; check dataset-level license.",
+      "expected_raw_schema": [
+        "year",
+        "state",
+        "sector",
+        "startup_count"
+      ],
+      "storage": "raw JSON/CSV in object storage; PostgreSQL normalized tables; source metadata in PostgreSQL"
+    },
+    {
+      "id": "data_gov_in_dpiit",
+      "country": "IN",
+      "name": "DPIIT Startup Dataset - data.gov.in",
+      "url": "https://data.gov.in/catalog/startup-recognized-dpiit",
+      "access_method": "API / CSV",
+      "refresh_cadence": "dataset-specific; catalog currently shows annual granularity",
+      "reliability_tier": "T1",
+      "license_tos": "Government Open Data License-India where applicable; retain attribution and source URL.",
+      "expected_raw_schema": [
+        "year",
+        "state",
+        "sector",
+        "startup_count"
+      ],
+      "storage": "raw immutable CSV + normalized PostgreSQL"
+    },
+    {
+      "id": "mospi_esankhyiki",
+      "country": "IN",
+      "name": "MoSPI e-Sankhyiki / National Statistical Office",
+      "url": "https://esankhyiki.mospi.gov.in/",
+      "access_method": "public APIs / downloads / official Python client",
+      "refresh_cadence": "indicator-dependent",
+      "reliability_tier": "T1",
+      "license_tos": "Government statistical-data terms; use official portal/API and preserve source metadata.",
+      "expected_raw_schema": [
+        "dataset",
+        "indicator",
+        "dimensions",
+        "period",
+        "value",
+        "unit",
+        "metadata"
+      ],
+      "storage": "raw API JSON/CSV + PostgreSQL time-series tables"
+    },
+    {
+      "id": "mca",
+      "country": "IN",
+      "name": "Ministry of Corporate Affairs",
+      "url": "https://www.mca.gov.in/",
+      "access_method": "official services / permitted datasets",
+      "refresh_cadence": "variable / ongoing",
+      "reliability_tier": "T1",
+      "license_tos": "MCA-specific access and usage conditions; do not depend on unrestricted scraping.",
+      "expected_raw_schema": [
+        "cin",
+        "company_name",
+        "incorporation_date",
+        "company_status",
+        "state",
+        "category"
+      ],
+      "storage": "raw permitted extracts + PostgreSQL company/entity tables"
+    },
+    {
+      "id": "tracxn",
+      "country": "GLOBAL",
+      "name": "Tracxn",
+      "url": "https://tracxn.com/",
+      "access_method": "licensed API / export depending on plan",
+      "refresh_cadence": "provider-dependent / ongoing",
+      "reliability_tier": "T2",
+      "license_tos": "Commercial ToS/license; API/export usage is contract-controlled. No unauthorized scraping or redistribution.",
+      "expected_raw_schema": [
+        "company_id",
+        "company_name",
+        "country",
+        "city",
+        "founded_year",
+        "industry",
+        "sub_sector",
+        "total_funding",
+        "funding_rounds",
+        "investors",
+        "status"
+      ],
+      "storage": "encrypted raw licensed zone + normalized PostgreSQL; never commit raw licensed data to Git"
+    },
+    {
+      "id": "crunchbase",
+      "country": "GLOBAL",
+      "name": "Crunchbase Data",
+      "url": "https://data.crunchbase.com/",
+      "access_method": "licensed API / licensed data product",
+      "refresh_cadence": "provider/product-dependent",
+      "reliability_tier": "T2",
+      "license_tos": "Commercial Data Access Terms; use only for purposes in Order Form; non-exclusive/non-transferable/non-sublicensable license.",
+      "expected_raw_schema": [
+        "company_id",
+        "name",
+        "country",
+        "city",
+        "founded_on",
+        "status",
+        "categories",
+        "total_funding_usd",
+        "funding_rounds",
+        "investors"
+      ],
+      "storage": "encrypted raw licensed zone + normalized PostgreSQL; do not publish raw records"
+    },
+    {
+      "id": "dealroom",
+      "country": "GLOBAL",
+      "name": "Dealroom",
+      "url": "https://dealroom.co/",
+      "access_method": "licensed API",
+      "refresh_cadence": "provider-dependent / ongoing",
+      "reliability_tier": "T2",
+      "license_tos": "API agreement required; no scraping; no publishing raw datasets; API key must not be shared; API for internal systems.",
+      "expected_raw_schema": [
+        "company_id",
+        "name",
+        "country",
+        "city",
+        "industries",
+        "founded",
+        "total_funding",
+        "funding_rounds",
+        "investors"
+      ],
+      "storage": "encrypted raw licensed zone + normalized PostgreSQL; raw data excluded from Git"
+    },
+    {
+      "id": "gdelt",
+      "country": "GLOBAL",
+      "name": "GDELT",
+      "url": "https://www.gdeltproject.org/",
+      "access_method": "API / feeds / downloads / BigQuery",
+      "refresh_cadence": "approximately 15 minutes for major streams",
+      "reliability_tier": "T2 for discovery",
+      "license_tos": "Check terms for the specific dataset/API; use primarily for event discovery and retain source URLs.",
+      "expected_raw_schema": [
+        "event_id",
+        "timestamp",
+        "source_url",
+        "source_domain",
+        "source_country",
+        "language",
+        "organizations",
+        "persons",
+        "locations",
+        "themes",
+        "tone"
+      ],
+      "storage": "raw partitioned JSON/CSV in object storage; event index in PostgreSQL/OpenSearch"
+    },
+    {
+      "id": "ey_ivca",
+      "country": "IN",
+      "name": "EY-IVCA PE/VC reports",
+      "url": "https://www.ey.com/en_in/industries/private-equity/pe-vc-monthly-roundup",
+      "access_method": "web / PDF reports",
+      "refresh_cadence": "monthly / quarterly / half-yearly / annual",
+      "reliability_tier": "T2",
+      "license_tos": "Copyrighted report content; store permitted facts/metadata and citations; do not redistribute full reports without permission.",
+      "expected_raw_schema": [
+        "report_id",
+        "period",
+        "sector",
+        "deal_count",
+        "deal_value",
+        "currency",
+        "deal_type",
+        "exit_value",
+        "fundraising",
+        "source_page"
+      ],
+      "storage": "source PDF outside Git if licensing permits; extracted structured facts in PostgreSQL"
+    },
+    {
+      "id": "nasscom",
+      "country": "IN",
+      "name": "NASSCOM Insights / sector reports",
+      "url": "https://community.nasscom.in/",
+      "access_method": "web / reports / PDF",
+      "refresh_cadence": "annual / quarterly / ad hoc",
+      "reliability_tier": "T2",
+      "license_tos": "Copyrighted publications; use report-specific terms and retain citation/source page.",
+      "expected_raw_schema": [
+        "report_id",
+        "title",
+        "publication_date",
+        "sector",
+        "geography",
+        "metric",
+        "value",
+        "unit",
+        "period",
+        "source_page",
+        "methodology"
+      ],
+      "storage": "structured extracted facts in PostgreSQL; original PDFs in permitted object storage"
+    }
+  ],
+  "verified_notes": {
+    "dpiit_dataset": {
+      "catalog_url": "https://data.gov.in/catalog/startup-recognized-dpiit",
+      "catalog_granularity": "Annual",
+      "catalog_updated_on": "2025-02-18",
+      "description": "Number of startups recognized by DPIIT, year/sector/state wise"
+    },
+    "mospi": {
+      "portal": "https://esankhyiki.mospi.gov.in/",
+      "api_available": true
+    },
+    "ey_ivca_1h2026": {
+      "source_url": "https://www.ey.com/en_in/newsroom/2026/07/pe-vc-investments-in-india-reach-us-dollor-20-point-5-billion-across-604-deals-in-1h-2026",
+      "investment_usd": 20500000000,
+      "deal_count": 604,
+      "period": "1H2026"
+    }
+  },
+  "raw_data_status": "Only source metadata and verified public snapshot facts are included. Proprietary/licensed raw datasets are intentionally NOT committed to Git."
+}

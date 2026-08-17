@@ -1,0 +1,41 @@
+{
+  "company": {
+    "company_id": "uuid",
+    "legal_name": "string",
+    "display_name": "string",
+    "country_code": "ISO-3166",
+    "state_code": "string",
+    "city": "string",
+    "founded_year": "integer|null",
+    "status": "string|null"
+  },
+  "funding_round": {
+    "funding_round_id": "uuid",
+    "company_id": "uuid",
+    "announced_date": "date",
+    "round_type": "string",
+    "amount": "decimal|null",
+    "currency": "ISO-4217",
+    "investors": "array",
+    "source_ids": "array"
+  },
+  "metric_observation": {
+    "metric_id": "uuid",
+    "metric_name": "string",
+    "period": "string",
+    "geography": "string|null",
+    "value": "decimal",
+    "unit": "string",
+    "source_id": "string",
+    "confidence": "decimal"
+  },
+  "provenance": {
+    "fact_id": "uuid",
+    "source_id": "string",
+    "source_url": "string",
+    "retrieved_at": "datetime",
+    "published_at": "datetime|null",
+    "raw_object_sha256": "string",
+    "confidence": "decimal"
+  }
+}
