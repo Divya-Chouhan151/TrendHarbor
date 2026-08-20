@@ -77,9 +77,11 @@ company
   ├── company_identifier
   ├── startup
   ├── funding_round
-  └── startup_event
+  ├── startup_event
+  └── metric_observation
 
 metric_observation
+  ├── company
   └── fact_provenance
         └── source
 ```
