@@ -20,7 +20,7 @@ Establish a fixed set of report templates and their selection rules based on dat
 - `templates/registry.yaml` describing template metadata and selection criteria.
 
 ## Status Checklist
-- [ ] Define fixed set of template types
-- [ ] Specify chart types, narrative blocks, and visual slot layouts per template
-- [ ] Define min/max data volume thresholds per template
-- [ ] Write selection criteria rules in `templates/registry.yaml`
+- [x] Define fixed set of template types
+- [x] Specify chart types, narrative blocks, and visual slot layouts per template
+- [x] Define min/max data volume thresholds per template
+- [x] Write selection criteria rules in `templates/registry.yaml`
