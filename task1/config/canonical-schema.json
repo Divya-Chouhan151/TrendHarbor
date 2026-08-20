@@ -20,7 +20,8 @@
     "source_ids": "array"
   },
   "metric_observation": {
-    "metric_id": "uuid",
+    "observation_id": "uuid",
+    "company_id": "uuid",
     "metric_name": "string",
     "period": "string",
     "geography": "string|null",
