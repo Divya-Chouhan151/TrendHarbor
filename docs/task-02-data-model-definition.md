@@ -18,7 +18,7 @@ Define canonical internal schemas for normalizing data across all ingestion sour
 - Canonical data model specification / schema definitions (e.g., JSON Schema / Pydantic models / Protobuf).
 
 ## Status Checklist
-- [ ] Draft canonical schema fields for entity attributes
-- [ ] Include confidence scores and metadata attributes
-- [ ] Define provenance schema fields (source, fetch timestamp, raw payload hash)
-- [ ] Validate schema extensibility across different data source types
+- [x] Draft canonical schema fields for entity attributes
+- [x] Include confidence scores and metadata attributes
+- [x] Define provenance schema fields (source, fetch timestamp, raw payload hash)
+- [x] Validate schema extensibility across different data source types
